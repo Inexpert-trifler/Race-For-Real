@@ -177,6 +177,7 @@ const COUNTRY_REGION: Record<string, CircuitRegion> = {
   Croatia: "Europe",
   Australia: "Oceania",
   "New Zealand": "Oceania",
+  "Trial Track": "Trial",
 };
 
 /** A circuit's region; a country missing from the map lands in "Other" until it is added */
