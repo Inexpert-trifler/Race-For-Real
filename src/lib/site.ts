@@ -5,7 +5,7 @@ export const SITE_NAME = "RACE FOR REAL";
 export const SITE_TITLE = "RACE FOR REAL: Browser Racing Game";
 export const SITE_DESCRIPTION =
   "Drive solo or race with friends in a private room for up to 10 players. Play RACE FOR REAL in your browser.";
-export const REPO_URL = "https://github.com/librecorsa/librecorsa";
+export const REPO_URL = "https://github.com/Inexpert-trifler/Race-For-Real";
 /** Where a rights holder asks for an asset to be credited, corrected or removed */
 export const TAKEDOWN_URL = `${REPO_URL}/issues/new?template=takedown-request.yml`;
 /** Voluntary tips (same as .github/FUNDING.yml); unlocks nothing in the game but the Supporter badge, the assets are non-commercial */
