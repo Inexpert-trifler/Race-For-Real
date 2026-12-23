@@ -46,6 +46,74 @@ type AlphaKind = "opaque" | "cutout" | "soft";
 const cleaned = new WeakSet<THREE.Material>();
 const alphaKinds = new WeakMap<THREE.Texture, AlphaKind>();
 
+// These GLBs packed opaque RGB atlases even for wire and leaf cards. Rebuild a mask once per
+// atlas at load time. Never key the opaque material that shares the same image.
+export function importedCircuitMaterials() {
+  const materials = new Map<string, THREE.MeshStandardMaterial>();
+  const masks = new Map<string, THREE.Texture>();
+  function mask(map: THREE.Texture, wire: boolean) {
+    const key = map.uuid + wire;
+    const cached = masks.get(key);
+    if (cached) return cached;
+    const image = map.image as HTMLImageElement;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d")!;
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const a = pixels.data;
+    for (let i = 0; i < a.length; i += 4) {
+      // Wire is light grey against a blue-black matte. Leaves need to keep darker greens.
+      const brightness = wire ? Math.min(a[i], a[i+1], a[i+2]) : Math.max(a[i], a[i+1], a[i+2]);
+      const alpha = Math.min(a[i+3], Math.max(0, brightness - (wire ? 48 : 15)) * 10);
+      a[i] = a[i+1] = a[i+2] = alpha;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.flipY = map.flipY;
+    texture.wrapS = map.wrapS;
+    texture.wrapT = map.wrapT;
+    texture.offset.copy(map.offset);
+    texture.repeat.copy(map.repeat);
+    texture.rotation = map.rotation;
+    texture.channel = map.channel;
+    masks.set(key, texture);
+    return texture;
+  }
+  return (source: THREE.Material, name: string) => {
+    if (!(source instanceof THREE.MeshStandardMaterial)) return source;
+    const kind = /road_common|road_unique/i.test(name) ? "road"
+      : /fencewire|fence-wire|fence_metal_catch|fence-mat_metal_rail|chainlink|chain_link|wiremesh|catchfence|fence_mesh|alpha.*fence|fence.*alpha/i.test(name) ? "wire"
+      : !/noalpha|trunk/i.test(name) && /alpha|crowd|treeline|foliage|tree_card|treediff|_tree-|leaves|_mesh_grid/i.test(name) ? "card"
+      : /glass-|window_glass/i.test(name) ? "glass" : "solid";
+    const key = source.uuid + kind;
+    const previous = materials.get(key);
+    if (previous) return previous;
+    const mat = source.clone();
+    mat.name = kind + "_" + source.name;
+    if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
+    for (const tex of [mat.normalMap, mat.roughnessMap, mat.metalnessMap]) {
+      if (tex) tex.colorSpace = THREE.NoColorSpace;
+    }
+    mat.userData.importedRoad = kind === "road";
+    mat.metalness = kind === "wire" ? 0.35 : 0;
+    mat.roughness = kind === "glass" ? 0.25 : kind === "road" ? 0.76 : 0.86;
+    if (kind === "solid" && !mat.map) mat.color.multiplyScalar(0.75);
+    const cutout = kind === "wire" || kind === "card";
+    mat.side = cutout || kind === "glass" ? THREE.DoubleSide : THREE.FrontSide;
+    mat.transparent = kind === "glass";
+    mat.depthWrite = !mat.transparent;
+    if (mat.transparent) mat.opacity = 0.56;
+    if (cutout && mat.map?.image) {
+      mat.alphaMap = mask(mat.map, kind === "wire");
+      mat.alphaTest = kind === "wire" ? 0.31 : 0.48;
+    }
+    materials.set(key, mat);
+    return mat;
+  };
+}
+
 function alphaKind(tex: THREE.Texture): AlphaKind {
   const cached = alphaKinds.get(tex);
   if (cached) return cached;
