@@ -329,7 +329,7 @@ const DEV_TRACKS: readonly TrackInfo[] = [
  */
 export const TRACKS: TrackInfo[] = [
   ...(trackIndex as TrackInfo[]).filter((t) => trackListed(t.id)),
-  ...(process.env.NODE_ENV === "development" ? DEV_TRACKS : []),
+  ...DEV_TRACKS,
 ];
 
 /** `?track=<id>`: the circuit a link opens. Read in the browser only, so the static pages (home) list without it */
