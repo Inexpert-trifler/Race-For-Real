@@ -801,8 +801,8 @@ const LIBRARY_ID_MAX_LENGTH = 64;
 
 /** The graphics defaults the page is prerendered with (no device to ask on the server); see defaultGraphicsSettings */
 export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
-  quality: "low",
-  renderScale: 0.8,
+  quality: "medium",
+  renderScale: 1,
   driverBody: false,
   autoQuality: true,
   autoQualityMinScale: 0.7,
