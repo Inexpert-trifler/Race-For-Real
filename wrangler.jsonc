@@ -1,12 +1,12 @@
-// LibreCorsa on Cloudflare: the static export in ./out served from librecorsa.org.
+// RACE FOR REAL on Cloudflare: the static export in ./out plus the multiplayer API.
 // Static files are served straight from Cloudflare's asset store. The Worker script (cloudflare/worker.js) only runs
 // for /__migrate, which carries a player's saved data over from the old GitHub Pages address, for /api (the online
 // side: room codes, connection servers, lap boards; cloudflare/api), and for paths with no static file: those are
 // looked up in the librecorsa-assets R2 bucket, where CI puts files over the 25 MiB asset limit.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "librecorsa",
-  "account_id": "e8e4c67fe1996448b0e6ab6238f31867",
+  "name": "race-for-real",
+  "account_id": "121ced64f55a4ed1b236ae00d6c7323e",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
@@ -15,30 +15,6 @@
     "not_found_handling": "none",
     "run_worker_first": ["/__migrate", "/api/*"]
   },
-  "r2_buckets": [
-    { "binding": "LARGE_ASSETS", "bucket_name": "librecorsa-assets" },
-    // Ghost samples of the laps on the boards
-    { "binding": "GHOSTS", "bucket_name": "librecorsa-ghosts" }
-  ],
-  // The lap boards (cloudflare/api/board.ts). After changing cloudflare/migrations:
-  //   npx wrangler d1 migrations apply librecorsa-board --remote
-  "d1_databases": [
-    {
-      "binding": "BOARD_DB",
-      "database_name": "librecorsa-board",
-      "database_id": "25f4a169-a3fe-454b-995f-eb0509f4f56f",
-      "migrations_dir": "cloudflare/migrations"
-    },
-    // Player accounts (cloudflare/api/accounts): sign-ins, sessions, passkeys and cloud saves. No email is kept.
-    // After changing cloudflare/migrations-accounts:
-    //   npx wrangler d1 migrations apply librecorsa-accounts --remote
-    {
-      "binding": "ACCOUNTS_DB",
-      "database_name": "librecorsa-accounts",
-      "database_id": "c355c447-ad19-4bd4-bd9f-a00c1a327ea1",
-      "migrations_dir": "cloudflare/migrations-accounts"
-    }
-  ],
   // Online switches, read by the game at run time (GET /api/config). Set one to "off" and deploy to turn that
   // feature off for everyone: the game then falls back to what works without a server.
   //   ONLINE_ROOMS  room codes are paired by this Worker (off: the public PeerJS broker pairs them, as before)
@@ -59,11 +35,11 @@
   // zone, for the site's traffic per day (the zone id on the domain's overview page in the dashboard)
   "vars": {
     "ONLINE_ROOMS": "on",
-    "ONLINE_BOARD": "on",
-    "ONLINE_RACES": "on",
-    "ONLINE_USAGE": "on",
-    "ONLINE_LIVE": "on",
-    "ONLINE_ACCOUNTS": "on",
+    "ONLINE_BOARD": "off",
+    "ONLINE_RACES": "off",
+    "ONLINE_USAGE": "off",
+    "ONLINE_LIVE": "off",
+    "ONLINE_ACCOUNTS": "off",
     "ONLINE_CAREERS": "off",
     // Online race control in the open races (cloudflare/api/race.ts): "log" judges and logs incidents for review in
     // /admin and applies nothing; "enforce" applies its penalties, ghosts, pit trips and removals; "off" runs none.
@@ -75,9 +51,7 @@
     "SAFETY_GHOSTS": "on",
     "SAFETY_PROBATION": "off",
     "BLUE_FLAGS": "off",
-    "ANALYTICS_ACCOUNT_ID": "e8e4c67fe1996448b0e6ab6238f31867",
-    "ANALYTICS_D1_ID": "25f4a169-a3fe-454b-995f-eb0509f4f56f",
-    "ANALYTICS_ZONE_ID": "419e313480b2e43867440fdad85d0704"
+    "ANALYTICS_ACCOUNT_ID": "121ced64f55a4ed1b236ae00d6c7323e"
   },
   // Private rooms: one small object per room code, asleep between messages (cloudflare/api/room.ts).
   // Scheduled races: one object per race, which passes every car's state on while it runs (cloudflare/api/race.ts).
@@ -119,7 +93,6 @@
   // Workers Logs: what the code logs (refused laps, errors) is kept; the log Cloudflare writes for every request is not.
   // The race servers' messages alone were tens of millions of those a day, and logs are billed by volume
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
-  "routes": [{ "pattern": "librecorsa.org", "custom_domain": true }],
-  "workers_dev": false,
-  "preview_urls": false
+  "workers_dev": true,
+  "preview_urls": true
 }
