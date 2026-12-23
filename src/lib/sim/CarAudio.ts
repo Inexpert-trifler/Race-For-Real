@@ -33,7 +33,7 @@ import type { HudCue } from '@/lib/audio/hud-cues';
 import { withBasePath } from '@/lib/base-path';
 import { CAMERA_MODES } from '@/lib/render/camera-modes';
 import { ContactAcousticsRig } from './contact-acoustics';
-import { HOSTED_CONTENT } from '@/lib/hosted-content';
+import { HOSTED_CONTENT, soundBankAvailable } from '@/lib/hosted-content';
 import { LC26_AUDIO_DIR, Lc26SoundBank, type SoundBankPopTuning } from './lc26-audio';
 import { LC26_ENGINE } from './lc26-data';
 import { AMG_GT3_CONFIG } from './gt3/AmgGt3Config';
@@ -183,7 +183,7 @@ interface SampleLayerDef {
   isOverrun?: boolean;
 }
 
-const F1_SAMPLE_LAYERS: SampleLayerDef[] = [
+export const F1_SAMPLE_LAYERS: SampleLayerDef[] = [
   {
     id: 'low',
     url: '/audio/f1_real_v6_low.wav',
@@ -699,7 +699,8 @@ export class CarAudioEngine {
     this.pendingLc26?.dispose();
     this.pendingLc26 = bank;
     if (this.sound.windGain !== undefined) bank.setWindGain(this.sound.windGain);
-    const ok = await bank.load(CAMERA_MODES[this.cameraMode].interiorAudio ? 'int' : 'ext');
+    const available = soundBankAvailable(this.sound.assetDir);
+    const ok = available && await bank.load(CAMERA_MODES[this.cameraMode].interiorAudio ? 'int' : 'ext');
     if (this.pendingLc26 === bank) this.pendingLc26 = null;
     // A later car, or dispose() (a closed context): this load is not wanted any more
     if (loadId !== this.bankLoadId || this.ctx !== ctx) {
@@ -712,7 +713,7 @@ export class CarAudioEngine {
       return;
     }
     bank.dispose();
-    if (this.sound.noFallback) {
+    if (available && this.sound.noFallback) {
       // Silent until the bank is there: fetched again a little later, unless the car or the context has changed
       setTimeout(() => {
         if (loadId === this.bankLoadId && this.ctx === ctx && !this.lc26) void this.loadEngineSounds(ctx);
