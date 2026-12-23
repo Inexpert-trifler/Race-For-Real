@@ -241,6 +241,26 @@ const DEV_TRACKS: readonly TrackInfo[] = [
     },
     quality: "sim",
   },
+  {
+    id: "suzuka_rr3",
+    name: "Suzuka International Circuit",
+    layout: "Grand Prix layout",
+    country: "Japan",
+    city: "Suzuka",
+    lengthM: 5793,
+    turns: 25,
+    direction: "clockwise",
+    type: "permanent",
+    dataUrl: "/tracks/suzuka_rr3/track_data.json",
+    credit: {
+      title: "Suzuka Circuit",
+      author: "Sketchfab (CC BY)",
+      url: "https://sketchfab.com/",
+      license: "CC BY",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    quality: "sim",
+  },
 ];
 
 /**
