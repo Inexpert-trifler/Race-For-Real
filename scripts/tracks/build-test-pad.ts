@@ -538,13 +538,8 @@ function buildTrackJson() {
     { id: 3, startS: sec3Start, endS: TARGET_LENGTH_M, gate: gateAt(sec3Start) },
   ];
 
-  // Checkpoints every 180 m (10 evenly spaced gates around the 1800 m lap)
-  const checkpoints = [];
-  for (let id = 0; id < 10; id++) {
-    const s = id * 180;
-    const g = gateAt(s);
-    checkpoints.push({ id, s: g.s, left: g.left, right: g.right, normal: g.normal });
-  }
+  const checkpoints = [...new Set([0, ...turns.map(turn => Math.round(turn.apexS))])]
+    .sort((a, b) => a - b).map((s, id) => ({ id, ...gateAt(s) }));
 
   // 20 staggered grid slots behind the start/finish line on the main straight
   const spawnGrid = [];
