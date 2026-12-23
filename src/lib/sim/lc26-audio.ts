@@ -15,6 +15,7 @@
  */
 
 import { withBasePath } from '@/lib/base-path';
+import { soundBankAvailable } from '@/lib/hosted-content';
 import {
   DEFAULT_GRANULAR_OPTIONS,
   GranularEngineNode,
@@ -1922,7 +1923,7 @@ function rememberPrefetch(url: string, response: Promise<Response>): void {
  * the sound is there as soon as the audio unlocks on the first key press. Decoding still waits for the AudioContext.
  */
 export function prefetchSoundBank(assetDir: string): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !soundBankAvailable(assetDir)) return;
   const manifestUrl = withBasePath(`${assetDir}manifest.json`);
   if (prefetchedBanks.has(manifestUrl)) return;
   prefetchedBanks.add(manifestUrl);
