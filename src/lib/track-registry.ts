@@ -195,7 +195,8 @@ const REGION_KEY = {
 } as const satisfies Record<CircuitRegion, string>;
 
 /** A region as the circuit browser heads it, in the reader's language */
-export const circuitRegionLabel = (region: CircuitRegion): string => tx(`game.circuitRegion.${REGION_KEY[region]}`);
+export const circuitRegionLabel = (region: CircuitRegion): string =>
+  region === "Trial" ? "Trial Tracks" : tx(`game.circuitRegion.${REGION_KEY[region]}`);
 
 /** Permanent, street, oval or hill climb: the index's own field, else an oval or street layout named as such */
 export const circuitType = (t: TrackInfo): CircuitType =>
