@@ -433,7 +433,7 @@
   {
     "id": "borgloh",
     "name": "Borgloh",
-    "layout": "Osnabr\u00fcck hill climb",
+    "layout": "Osnabrück hill climb",
     "country": "Germany",
     "city": "Borgloh, Lower Saxony",
     "lengthM": 2016.84,
@@ -822,7 +822,7 @@
       "short": null,
       "license": "Used with permission",
       "licenseUrl": "https://www.overtake.gg/downloads/road-america.32732/",
-      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafi\u00e1. Used with permission."
+      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafiá. Used with permission."
     },
     "quality": "sim"
   },
@@ -843,7 +843,7 @@
       "short": null,
       "license": "Used with permission",
       "licenseUrl": "https://www.overtake.gg/downloads/road-america.32732/",
-      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafi\u00e1. Used with permission."
+      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafiá. Used with permission."
     },
     "quality": "sim"
   },
@@ -1040,6 +1040,25 @@
       "title": "Budapest GP",
       "author": "Race For Real",
       "url": "https://github.com/Inexpert-trifler/Race-For-Real",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
+  },
+  {
+    "id": "test_pad",
+    "name": "Test Pad",
+    "layout": "Full loop",
+    "country": "Trial Track",
+    "city": "Proving Ground",
+    "lengthM": 1800,
+    "turns": 7,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/test_pad/track_data.json",
+    "credit": {
+      "title": "Test Pad",
+      "author": "LibreCorsa",
+      "url": "https://github.com/librecorsa/librecorsa",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
