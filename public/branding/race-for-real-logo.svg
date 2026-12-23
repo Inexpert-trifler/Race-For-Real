@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="192" viewBox="0 0 720 96">
+  <title>Race For Real</title>
+  <defs>
+    <path id="r" fill-rule="evenodd" d="M0 64V0h44l10 10v24l-11 10 13 20H37L24 44h-8v20zm16-34h21l2-2V16l-2-2H16Z"/>
+    <path id="a" fill-rule="evenodd" d="M0 64V12L12 0h32l10 10v54H38V44H16v20zm16-34h22V16l-2-2H19l-3 3Z"/>
+    <path id="e" d="M0 64V0h50v14H16v11h28v14H16v11h34v14Z"/>
+  </defs>
+  <g transform="translate(20 12) skewX(-12)" fill="#f5f7fa">
+    <use href="#r"/>
+    <use href="#a" x="62"/>
+    <path d="M136 0h42v14h-34l-4 4v28l4 4h34v14h-42l-12-12V12Z"/>
+    <use href="#e" x="186"/>
+    <g fill="#caff00">
+      <path d="M263 64V0h50v14h-34v12h29v14h-29v24Z"/>
+      <path fill-rule="evenodd" d="M331 0h34l10 10v42l-12 12h-34l-10-10V12Zm7 14-3 3v30l3 3h18l3-3V17l-3-3Z"/>
+      <use href="#r" x="383"/>
+    </g>
+    <use href="#r" x="464"/>
+    <use href="#e" x="526"/>
+    <use href="#a" x="584"/>
+    <path d="M646 0h16v50h33v14h-49Z"/>
+    <path fill="#49e4ff" d="M0 72h236v4H0Z"/>
+  </g>
+</svg>
