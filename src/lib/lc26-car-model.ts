@@ -107,6 +107,10 @@ const opponentMergedCache = new WeakMap<THREE.Object3D, Map<string, THREE.Buffer
 
 /** `task`: the loading-screen task its download counts toward (the player's car, or the opponents' when it differs) */
 export function loadLc26Template(modelUrl: string = LC26_MODEL_URL, task: AssetTaskId = "car"): Promise<THREE.Group | null> {
+  if (!modelUrl || ((modelUrl === LC26_MODEL_URL || modelUrl === LC25_MODEL_URL) &&
+    process.env.NEXT_PUBLIC_HOSTED_CONTENT !== "1" && process.env.NEXT_PUBLIC_DEV_CONTENT !== "1")) {
+    return Promise.resolve(null);
+  }
   let promise = templatePromises.get(modelUrl);
   if (!promise) {
     promise = (async () => {
