@@ -190,6 +190,7 @@ const REGION_KEY = {
   Europe: "europe",
   "Middle East": "middleEast",
   Oceania: "oceania",
+  Trial: "other",
   Other: "other",
 } as const satisfies Record<CircuitRegion, string>;
 
