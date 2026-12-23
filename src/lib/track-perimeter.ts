@@ -4,5 +4,6 @@ import type { TrackSamplePoint } from "@/types/f1";
 export function trackPerimeter(s: TrackSamplePoint, side: number): number {
   const half = s.width * 0.5;
   const wall = side < 0 ? s.wallLeftM : s.wallRightM;
-  return wall !== undefined && Number.isFinite(wall) && wall > half + 1 ? wall : half + 12.5;
+  // Street circuits can have Armco directly against the asphalt.
+  return wall !== undefined && Number.isFinite(wall) && wall > 0 ? wall : half + 12.5;
 }
