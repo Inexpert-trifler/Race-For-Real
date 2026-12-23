@@ -261,6 +261,26 @@ const DEV_TRACKS: readonly TrackInfo[] = [
     },
     quality: "sim",
   },
+  {
+    id: "catalunya_rr3",
+    name: "Circuit de Barcelona-Catalunya",
+    layout: "Grand Prix layout",
+    country: "Spain",
+    city: "Montmelo",
+    lengthM: 4668,
+    turns: 24,
+    direction: "clockwise",
+    type: "permanent",
+    dataUrl: "/tracks/catalunya_rr3/track_data.json",
+    credit: {
+      title: "Circuit de Catalunya",
+      author: "Sketchfab (CC BY)",
+      url: "https://sketchfab.com/",
+      license: "CC BY",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    quality: "sim",
+  },
 ];
 
 /**
