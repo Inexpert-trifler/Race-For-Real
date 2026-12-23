@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/site/build-offline-manifest.mjs",
+    "postbuild": "node scripts/site/package-rfr.mjs && node scripts/site/build-offline-manifest.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify/run-verify.mjs",
