@@ -23,6 +23,10 @@ const HOSTED_ALLOW: ReadonlySet<string> | null = process.env.NEXT_PUBLIC_HOSTED_
  */
 export const HOSTED_CONTENT = HOSTED_LISTED && HOSTED_ALLOW === null;
 
+/** Standalone builds ship the generated WAV loops, without the hosted car banks. */
+export const soundBankAvailable = (path: string): boolean =>
+  HOSTED_LISTED || !path.startsWith("/cars/");
+
 /** The site that serves the hosted cars and circuits */
 export const HOSTED_ORIGIN = "https://librecorsa.org";
 
@@ -31,16 +35,19 @@ const hostedListed = (id: string): boolean => HOSTED_LISTED && (HOSTED_ALLOW ===
 /** The cars in the repository: none, every one is hosted */
 export const REPO_CAR_IDS: ReadonlySet<string> = new Set([]);
 
-/** The circuits in the repository: none, every one is hosted */
-export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([]);
+/** Procedural Trial Tracks shared by the game and the Worker. */
+export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([
+  "monza_gp", "spa_gp", "silverstone_gp", "suzuka_gp", "redbull_gp", "hungaroring_gp", "test_pad",
+]);
 
 /**
- * What `npm run dev` lists beyond the repository's own: RISE Motordrome, the LC26 and the LC25, so a contributor can
+ * With NEXT_PUBLIC_DEV_CONTENT=1, dev also lists RISE Motordrome, the LC26 and the LC25, so a contributor can
  * drive the game from a clone. The dev server fetches their files from librecorsa.org when they aren't in `public/`
  * (`next.config.ts`, which names their folders). Never in a build, nor in a script (no NODE_ENV of "development").
  */
 const DEV_LISTED_IDS: ReadonlySet<string> = new Set(
-  process.env.NODE_ENV === "development" ? ["rwanda_official_short", "rwanda_official", "lc26", "lc25"] : []
+  process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_DEV_CONTENT === "1"
+    ? ["rwanda_official_short", "rwanda_official", "lc26", "lc25"] : []
 );
 
 /** Whether this copy lists a car */
