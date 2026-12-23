@@ -45,7 +45,7 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") {
       const key = bucketKey(url);
       if (key && isHostedKey(key) && proxyRefusal(request.headers)) return refusedResponse();
-      const large = key && (await fromBucket(request, env, key));
+      const large = key && env.LARGE_ASSETS && (await fromBucket(request, env, key));
       if (large) return large;
     }
     return notFound(env, url);
