@@ -23,8 +23,9 @@
 import * as THREE from 'three';
 import type { CameraMode } from '@/types/f1';
 import { withBasePath } from '@/lib/base-path';
+import { soundBankAvailable } from '@/lib/hosted-content';
 import type { InterpolatedPeerState } from './multiplayer-sync';
-import { type CarSoundSource } from './CarAudio';
+import { F1_SAMPLE_LAYERS, type CarSoundSource } from './CarAudio';
 import { CAMERA_MODES } from '@/lib/render/camera-modes';
 import { LoopGrid, LoopVoice, exhaustPopEvents, lerpTable, shiftBlipLevel, type BackfireSpec, type Lc26AudioManifest } from './lc26-audio';
 
@@ -118,9 +119,21 @@ interface BankOneshot {
 
 async function loadSharedBank(ctx: AudioContext, assetDir: string, bank: SharedBank): Promise<void> {
   try {
-    const res = await fetch(withBasePath(`${assetDir}manifest.json`));
-    if (!res.ok) throw new Error('no manifest');
-    const m = (await res.json()) as Lc26AudioManifest;
+    let m: Partial<Lc26AudioManifest>;
+    if (assetDir === '/audio/') {
+      // Share the game's synthesized loops between all standalone Formula opponents.
+      m = { engine: { int: [], ext: F1_SAMPLE_LAYERS.map((layer) => ({
+        layer: layer.isOverrun ? 'off' : 'on',
+        file: layer.url.slice(assetDir.length),
+        rpm: layer.baseRpm,
+        channels: 1,
+        rms: 0,
+      })) } };
+    } else {
+      const res = await fetch(withBasePath(`${assetDir}manifest.json`));
+      if (!res.ok) throw new Error('no manifest');
+      m = await res.json();
+    }
     const ext = m.engine?.ext ?? [];
     if (ext.length === 0) throw new Error('no exterior engine');
     const decode = async (file: string): Promise<AudioBuffer> => {
@@ -749,7 +762,8 @@ export class OpponentAudio {
       }
       const sound = f.soundFor(p);
       // Sounds that share their outside loops load them once (`CarSoundSource.outsideAssetDir`)
-      const bank = this.bankFor(sound.outsideAssetDir ?? sound.assetDir);
+      const dir = sound.outsideAssetDir ?? sound.assetDir;
+      const bank = this.bankFor(soundBankAvailable(dir) ? dir : '/audio/');
       v.bind(sound, bank);
       v.setHrtf(!f.lowQuality && v.rank < HRTF_VOICES);
       if (bank.state !== 'ready') continue;
