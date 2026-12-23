@@ -379,7 +379,7 @@ const LoadingScreenBody: React.FC<Omit<LoadingScreenProps, "visible"> & { exitin
             {tips[tip % tips.length]}
           </p>
         }
-        makers={<MakersLines trackId={trackInfo.id} trackName={trackInfo.name} carId={carId} />}
+        makers={null}
         backdrop={
           // The circuit's own outline echoed in faint contour rings behind the drawing
           <svg
