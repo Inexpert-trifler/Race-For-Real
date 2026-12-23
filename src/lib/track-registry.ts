@@ -281,6 +281,26 @@ const DEV_TRACKS: readonly TrackInfo[] = [
     },
     quality: "sim",
   },
+  {
+    id: "dubai_rr3",
+    name: "Dubai Autodrome",
+    layout: "Grand Prix layout",
+    country: "United Arab Emirates",
+    city: "Dubai",
+    lengthM: 5390,
+    turns: 18,
+    direction: "clockwise",
+    type: "permanent",
+    dataUrl: "/tracks/dubai_rr3/track_data.json",
+    credit: {
+      title: "Dubai Autodrome",
+      author: "Sketchfab (CC BY)",
+      url: "https://sketchfab.com/",
+      license: "CC BY",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    quality: "sim",
+  },
 ];
 
 /**
