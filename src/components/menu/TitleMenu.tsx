@@ -818,6 +818,9 @@ const Credits: React.FC = () => {
       </div>
 
       <p className="lc-hint m-0 max-w-[620px] border-t border-lc-line pt-3.5">{tx("builtWith")}</p>
+      <a className="text-sm underline" href="/mods/rfr.f1-grid/SOURCES.md" target="_blank" rel="noopener">
+        Formula models by Dave Love SketchFab · CC BY 4.0
+      </a>
       <PoweredByLibreCorsa />
     </div>
   );
@@ -1151,6 +1154,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
       // A screen over this one: closing it lands back on this entry, with the panel that was open still open
       run: () => (props.onOpenSettings ? props.onOpenSettings() : onControls()),
     },
+    { id: "credits", label: t("credits"), icon: "credits", panel: "credits", run: () => openPanel("credits") },
   ];
   const panelItems = items.filter((i) => i.panel);
   // A panel's place down the rail, which way the sheet moves going across (the Car panel is the Garage's)
@@ -1725,6 +1729,10 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
         <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-lc-line pt-3">
           <div className={`min-w-0 ${mode === "pad" ? "" : "pointer-coarse:hidden"}`}>
             <ShellPrompts prompts={prompts} phonePrompts={phonePrompts} />
+          </div>
+          <div className="flex items-center gap-4 text-sm text-lc-muted">
+            <button type="button" onClick={() => openPanel("credits")}>{t("credits")}</button>
+            <a href="/source.tar.gz" download>Source code</a>
           </div>
         </footer>
       </div>
