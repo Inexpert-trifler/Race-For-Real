@@ -3613,7 +3613,11 @@ export class F12026CarSim implements SimulatorCar {
     }
     // Any other device: the rack turns no faster than hands turn a wheel (900°/s at the rim, as the LC26's): a stick
     // flick, a mouse or a phone tilt otherwise reached the tyres as an instant step, which snaps a car at speed
-    const maxStep = (DRIVER_RIM_SPEED_DEG_S / this.rimLockDeg) * h;
+    // Open-wheel stick inputs need more lock at walking speed. Taper the extra rate
+    // continuously, keeping the physical wheel direct and keyboard on its own curve.
+    const formulaPad = this.steeringAssist.source === 'controller' && (this.vehicleId === 'lc26' || this.vehicleId === 'f1-2007');
+    const rate = formulaPad ? 1.14 - 0.2 * clamp((Math.abs(this.vehicle.speedMs) - 15) / 50, 0, 1) : 1;
+    const maxStep = (DRIVER_RIM_SPEED_DEG_S * rate / this.rimLockDeg) * h;
     const steer = this.steerCmd + clamp(want - this.steerCmd, -maxStep, maxStep);
     return { ...this.electronicAids(inputs.throttle, inputs.brake, h, this), steer, drs: false };
   }
