@@ -134,8 +134,8 @@ export const CIRCUIT_TYPE_LABELS: Record<CircuitType, string> = {
 export const circuitQualityMeta = (t: Pick<TrackInfo, "quality">): CircuitQualityMeta => CIRCUIT_QUALITY_META[t.quality];
 
 /** Where a circuit is, for the circuit browser's region filter (from its country) */
-export type CircuitRegion = "Africa" | "Americas" | "Asia" | "Europe" | "Middle East" | "Oceania" | "Other";
-export const CIRCUIT_REGIONS: readonly CircuitRegion[] = ["Africa", "Americas", "Asia", "Europe", "Middle East", "Oceania", "Other"];
+export type CircuitRegion = "Africa" | "Americas" | "Asia" | "Europe" | "Middle East" | "Oceania" | "Trial" | "Other";
+export const CIRCUIT_REGIONS: readonly CircuitRegion[] = ["Africa", "Americas", "Asia", "Europe", "Middle East", "Oceania", "Trial", "Other"];
 
 const COUNTRY_REGION: Record<string, CircuitRegion> = {
   Rwanda: "Africa",
