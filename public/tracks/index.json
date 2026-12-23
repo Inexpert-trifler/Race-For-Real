@@ -987,5 +987,24 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "quality": "original"
+  },
+  {
+    "id": "suzuka_gp",
+    "name": "Suzuka Valley",
+    "layout": "Grand Prix layout",
+    "country": "Trial Track",
+    "city": "Suzuka, Japan",
+    "lengthM": 5805,
+    "turns": 11,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/suzuka_gp/track_data.json",
+    "credit": {
+      "title": "Suzuka Valley",
+      "author": "Race For Real",
+      "url": "https://github.com/Inexpert-trifler/Race-For-Real",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
   }
 ]
