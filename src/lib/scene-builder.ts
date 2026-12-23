@@ -19,7 +19,7 @@ import { applySceneryDetail, prepareTreeGeometry, sceneryKind, setSceneryTime } 
 import { applySurfaceDetail, surfaceKindForName } from "@/lib/render/surface-detail";
 import { registerCutout } from "@/lib/render/alpha-coverage";
 import { attachSceneryInstances, loadSceneryInstances, resetSceneryInstances } from "@/lib/render/scenery-instances";
-import { SPARSE_CUTOUT, cleanScanMaterial } from "@/lib/render/scan-materials";
+import { SPARSE_CUTOUT, cleanScanMaterial, importedCircuitMaterials } from "@/lib/render/scan-materials";
 import { applyWireAa } from "@/lib/render/wire-aa";
 import { applyTracksideWetness } from "@/lib/render/trackside-wet";
 import { isCircuitWater, registerCircuitWater, resetCircuitWater } from "@/lib/render/circuit-water";
@@ -331,6 +331,8 @@ function loadTrackGlb(
 ): void {
   const cutMaterialNames = new Set(cutMaterials);
   const roadMaterialNames = new Set(roadMaterials);
+  const imported = url?.includes("_rr3/");
+  const prepareImported = imported ? importedCircuitMaterials() : null;
   const noShadowMeshNames = new Set(noShadowMeshes);
   const noShadowMaterialNames = new Set(noShadowMaterials);
   if (!url || typeof window === "undefined" || typeof fetch === "undefined") {
@@ -519,6 +521,11 @@ function loadTrackGlb(
           continue;
         }
         if (!(obj instanceof THREE.Mesh)) continue;
+        // The export uses a single atlas for unrelated surfaces. Classify each mesh before sharing materials.
+        if (prepareImported) {
+          const prepare = (m: THREE.Material) => prepareImported(m, obj.name);
+          obj.material = Array.isArray(obj.material) ? obj.material.map(prepare) : prepare(obj.material);
+        }
         if (topName === "Track_Model" && isCutMaterialMesh(obj, cutMaterialNames)) {
           obj.visible = false;
           continue;
@@ -593,7 +600,7 @@ function loadTrackGlb(
           registerCutout(mat, SPARSE_CUTOUT.test(mat.name ?? "") || THIN_NODE.test(obj.name ?? ""));
           applySceneryDetail(mat, { baseY, treeShading });
           if (!(mat instanceof THREE.MeshStandardMaterial)) continue;
-          if (!isDecal && !mat.transparent && (topName === "Track_Asphalt_Road" || (topName === "Track_Model" && roadMaterialNames.has(mat.name)))) {
+          if (!isDecal && !mat.transparent && (mat.userData.importedRoad || topName === "Track_Asphalt_Road" || (topName === "Track_Model" && roadMaterialNames.has(mat.name)))) {
             applyAsphaltSheen(mat, sheenMask);
           } else if (sceneryKind(mat) === null) {
             // Kerbs, run-off, pit lane, walls, grass: wet with the road (the flat scenery has its own wet look)
