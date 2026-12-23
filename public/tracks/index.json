@@ -1025,5 +1025,24 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "quality": "original"
+  },
+  {
+    "id": "hungaroring_gp",
+    "name": "Budapest GP",
+    "layout": "Grand Prix layout",
+    "country": "Trial Track",
+    "city": "Mogyorod, Hungary",
+    "lengthM": 4380,
+    "turns": 8,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/hungaroring_gp/track_data.json",
+    "credit": {
+      "title": "Budapest GP",
+      "author": "Race For Real",
+      "url": "https://github.com/Inexpert-trifler/Race-For-Real",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
   }
 ]
