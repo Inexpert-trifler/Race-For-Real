@@ -433,7 +433,7 @@
   {
     "id": "borgloh",
     "name": "Borgloh",
-    "layout": "Osnabrück hill climb",
+    "layout": "Osnabr\u00fcck hill climb",
     "country": "Germany",
     "city": "Borgloh, Lower Saxony",
     "lengthM": 2016.84,
@@ -822,7 +822,7 @@
       "short": null,
       "license": "Used with permission",
       "licenseUrl": "https://www.overtake.gg/downloads/road-america.32732/",
-      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafiá. Used with permission."
+      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafi\u00e1. Used with permission."
     },
     "quality": "sim"
   },
@@ -843,7 +843,7 @@
       "short": null,
       "license": "Used with permission",
       "licenseUrl": "https://www.overtake.gg/downloads/road-america.32732/",
-      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafiá. Used with permission."
+      "note": "Circuit by LilSki, buildings and objects by Johnr777, TV cameras by Leonardo Ratafi\u00e1. Used with permission."
     },
     "quality": "sim"
   },
@@ -930,5 +930,24 @@
     },
     "type": "oval",
     "quality": "sim"
+  },
+  {
+    "id": "monza_gp",
+    "name": "Monza Speed Park",
+    "layout": "Grand Prix layout",
+    "country": "Trial Track",
+    "city": "Monza, Italy",
+    "lengthM": 5790,
+    "turns": 15,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/monza_gp/track_data.json",
+    "credit": {
+      "title": "Monza Speed Park",
+      "author": "Race For Real",
+      "url": "https://github.com/Inexpert-trifler/Race-For-Real",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
   }
 ]
