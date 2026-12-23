@@ -863,7 +863,27 @@ export function createPortedCarRig(options: PortedCarOptions): SimCarRig {
     });
 
     const body = find("BODY");
-    if (body) bodyGroup.add(body);
+    if (body) {
+      bodyGroup.add(body);
+    } else {
+      // Fallback for standard/Sketchfab GLBs without CAR/BODY/WHEEL_xx node hierarchy:
+      // attach the entire model scene into bodyGroup and rest its lowest point on the ground (y = 0).
+      const children = [...model.children];
+      if (children.length > 0) {
+        const rawWrap = new THREE.Group();
+        rawWrap.name = "PORTED_RAW_MODEL";
+        for (const child of children) rawWrap.add(child);
+        rawWrap.updateMatrixWorld(true);
+        const rawBox = new THREE.Box3().setFromObject(rawWrap, true);
+        if (!rawBox.isEmpty()) {
+          const cx = 0.5 * (rawBox.min.x + rawBox.max.x);
+          const cz = 0.5 * (rawBox.min.z + rawBox.max.z);
+          rawWrap.position.set(-cx, -rawBox.min.y, -cz);
+        }
+        bodyGroup.add(rawWrap);
+        bodyGroup.position.y = 0;
+      }
+    }
     const steerNode = find("STEER");
     if (steerNode) {
       bodyGroup.add(steerNode);
