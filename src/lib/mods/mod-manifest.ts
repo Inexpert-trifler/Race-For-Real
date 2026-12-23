@@ -23,11 +23,10 @@ export const MOD_ID_PREFIX = "mod:";
 export const MODS_PATH = "/mods";
 
 /**
- * Whether a copy of the game served from this host takes mods: the offline launcher and a clone's dev server, both on
- * this computer (loopback). A copy on the web has no Mods panel, reads no packages and asks for nothing under MODS_PATH:
- * mods are files on the player's own computer, as in other sims, and the site everyone plays on carries none of it.
+ * Whether a copy of the game served from this host takes mods.
+ * Enabled for all hosts in this standalone build so bundled packages in `/mods/` (such as `test.pontiac-1958`) load in production.
  */
-export const modsAvailableOn = (hostname: string): boolean => /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/i.test(hostname);
+export const modsAvailableOn = (_hostname: string): boolean => true;
 
 /**
  * `author.name`: lowercase, the author's name first so two modders' packages never share an id. With a local id, a
