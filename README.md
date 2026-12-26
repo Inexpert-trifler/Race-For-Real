@@ -276,17 +276,7 @@ npx wrangler deploy
 
 ---
 
-## 🙏 Credits & Licenses
 
-- **Codebase:** Licensed under **GNU AGPL-3.0-or-later** (built on the open-source LibreCorsa simulator architecture).
-- **Trial Tracks & Test Pad:** Dedicated to the public domain under **CC0 1.0 Universal**.
-- **1958 Pontiac Bonneville:** Port, physics & engine loops by [Street Corsa Mods](https://streetcorsamods.com/) (`CC BY-NC-SA 4.0`); 3D model by everhard (`CC BY 4.0`).
-- **Formula 1 Grid 3D Models (`rfr.f1-grid`):** Community Sketchfab models (`CC BY 4.0`, including **2026 Red Bull RB22** by Dave Love SketchFab), converted to `.glb`, resized to 1K WebP, split into grounded wheel pivots, and `meshopt`-compressed.
-- **3D Track Models:** Community-sourced models (`CC BY`), aligned to real-world scale and compressed for edge delivery. All team names, logos, and trademarks belong to their respective owners.
-
----
-
-<div align="center">
 
 ### 🏁 Enough scrolling. Go set a lap.
 
