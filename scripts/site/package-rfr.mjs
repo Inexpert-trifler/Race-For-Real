@@ -115,7 +115,7 @@ const additions = [
   "scripts/tracks/build-rfr-circuits.ts",
   "scripts/tracks/refine-rfr.mjs",
   "scripts/verify/verify-rfr.ts",
-  ...roots.filter((f) => statSync(f).isFile()),
+  ...roots.filter((f) => existsSync(f) && statSync(f).isFile()),
 ];
 const source = [
   ...new Set([

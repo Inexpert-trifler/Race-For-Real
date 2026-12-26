@@ -1730,10 +1730,6 @@ export const TitleMenu: React.FC<TitleMenuProps> = (props) => {
           <div className={`min-w-0 ${mode === "pad" ? "" : "pointer-coarse:hidden"}`}>
             <ShellPrompts prompts={prompts} phonePrompts={phonePrompts} />
           </div>
-          <div className="flex items-center gap-4 text-sm text-lc-muted">
-            <button type="button" onClick={() => openPanel("credits")}>{t("credits")}</button>
-            <a href="/source.tar.gz" download>Source code</a>
-          </div>
         </footer>
       </div>
     </div>
