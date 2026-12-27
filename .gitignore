@@ -70,6 +70,13 @@ UI-RESEARCH-*.md
 # (src/lib/hosted-content.ts); `npm run fetch-dev-content` puts RISE Motordrome, the LC26 and the LC25 here for the scripts
 /public/tracks/*
 !/public/tracks/index.json
+!/public/tracks/monza_gp/
+!/public/tracks/spa_gp/
+!/public/tracks/silverstone_gp/
+!/public/tracks/redbull_gp/
+!/public/tracks/hungaroring_gp/
+!/public/tracks/suzuka_gp/
+!/public/tracks/test_pad/
 /public/cars/*
 /public/gt3/
 # The LC26's first engine bank (src/lib/sim/lc26-audio.ts) and its car pictures, hosted with the car
@@ -77,7 +84,10 @@ UI-RESEARCH-*.md
 # The soundtrack (src/lib/audio/music-catalog.ts): hosted like the circuits, never committed
 /public/music/
 # Mod packages a developer tries in a clone (docs/modding.md, npm run mod -- index)
-/public/mods/
+/public/mods/*
+!/public/mods/_index.json
+!/public/mods/rfr.f1-grid/
+!/public/mods/test.pontiac-1958/
 # Sources the mod importers download (npm run mod -- import <name> --fetch …)
 /scripts/mods/.cache/
 # Free fonts the dash bake fetches (scripts/dash/bake-simhub-dash.ts)

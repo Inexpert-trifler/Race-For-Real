@@ -13,7 +13,7 @@
 import { steerNormOf } from './car-pose';
 import * as THREE from 'three';
 import { createF1Car2026, type PortedSkin, type SimCarRig } from '@/lib/car-builder-2026';
-import { anyCarForVehicle, carForVehicle, portedSkinFor, type CarSkin } from '@/lib/cars/car-registry';
+import { CARS, anyCarForVehicle, carForVehicle, portedSkinFor, type CarSkin } from '@/lib/cars/car-registry';
 import { lightCarMemory } from '@/lib/render/car-memory';
 import type { WheelSeating } from '@/lib/render/corner-rig';
 import { createPortedCarRig, loadTemplate as loadPortedTemplate } from '@/lib/ported-car-model';
@@ -1451,7 +1451,7 @@ export class SimVisualFxManager {
           ? loadLc26Template(LC25_MODEL_URL, 'opponents')
           : // The car's GLB and the bodies the warm-up's drivers race in (a livery may bring its own)
             Promise.all([
-              loadPortedTemplate(PORTED_ONLY[kind as PortedKind].url),
+              loadPortedTemplate(opponentModelUrl(kind as PortedKind)),
               ...PREWARM_DRIVERS.flatMap((code) => {
                 const body = opponentSkin(vehicle, code)?.modelUrl;
                 return body ? [loadPortedTemplate(body)] : [];
@@ -1504,7 +1504,7 @@ export class SimVisualFxManager {
       else if (kind === 'lc25') void loadLc26Template(LC25_MODEL_URL, 'opponents');
       else {
         // The car's own body, and the one its driver's livery brings (a team's body)
-        void loadPortedTemplate(PORTED_ONLY[kind].url);
+        void loadPortedTemplate(opponentModelUrl(kind));
         const body = opponentSkin(car.vehicle, car.code)?.modelUrl;
         if (body) void loadPortedTemplate(body);
       }
@@ -2107,6 +2107,10 @@ const PORTED_ONLY = {
   },
 } as const satisfies Partial<Record<VehicleModelId, { url: string; config: unknown; lockDeg: number }>>;
 type PortedKind = keyof typeof PORTED_ONLY;
+// The standalone grid can supply a physics profile without its original body.
+function opponentModelUrl(kind: PortedKind): string {
+  return CARS.find((car) => car.physics === kind && car.modelUrl)?.modelUrl ?? PORTED_ONLY[kind].url;
+}
 const isPortedKind = (vehicle: VehicleModelId | undefined): vehicle is PortedKind => vehicle !== undefined && vehicle in PORTED_ONLY;
 /** Which opponent rig a model's AI cars get: a ported body (`PORTED_ONLY`), the LC25 body, or the 2026 car's */
 const rigKind = (vehicle: VehicleModelId | undefined): PortedKind | 'f1' | 'lc25' =>
@@ -2134,7 +2138,7 @@ function buildOpponentRig(
   } else {
     const own = PORTED_ONLY[kind];
     rig = createPortedCarRig({
-      url: own.url,
+      url: opponentModelUrl(kind),
       chassis: own.config.chassis,
       steerLockDeg: own.lockDeg / 2,
       floor: staticFloorOf(own.config),

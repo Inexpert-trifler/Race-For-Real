@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "id": "rfr.f1-grid",
+  "name": "Race For Real F1 Grid",
+  "version": "1.2.0",
+  "description": "Formula grid and the original Apex prototype. Estimated setups.",
+  "credit": {
+    "author": "Dave Love SketchFab",
+    "url": "https://sketchfab.com/Tyler_Dave",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "3D models converted to glTF (.glb), resized to 1K WebP textures, and meshopt-compressed. Trademarks belong to their respective owners."
+  },
+  "cars": [
+    {
+      "id": "rb22",
+      "title": "Red Bull RB22",
+      "sub": "2026 · F1 · active aero",
+      "badge": "RBR 26",
+      "classId": "f1",
+      "year": 2026,
+      "physics": {
+        "base": "lc26",
+        "file": "cars/rb22/physics.json"
+      },
+      "model": "cars/rb22/rb22.glb",
+      "sound": {
+        "car": "lc26"
+      }
+    },
+    {
+      "id": "sf26",
+      "title": "Ferrari SF-26",
+      "sub": "2026 · F1 · active aero",
+      "badge": "FER 26",
+      "classId": "f1",
+      "year": 2026,
+      "physics": {
+        "base": "lc26",
+        "file": "cars/sf26/physics.json"
+      },
+      "model": "cars/sf26/sf26.glb",
+      "sound": {
+        "car": "lc26"
+      }
+    },
+    {
+      "id": "w17",
+      "title": "Mercedes W17",
+      "sub": "2026 · F1 · active aero",
+      "badge": "MER 26",
+      "classId": "f1",
+      "year": 2026,
+      "physics": {
+        "base": "lc26",
+        "file": "cars/w17/physics.json"
+      },
+      "model": "cars/w17/w17.glb",
+      "sound": {
+        "car": "lc26"
+      }
+    },
+    {
+      "id": "r26",
+      "title": "Audi R26",
+      "sub": "2026 · F1 · active aero",
+      "badge": "AUD 26",
+      "classId": "f1",
+      "year": 2026,
+      "physics": {
+        "base": "lc26",
+        "file": "cars/r26/physics.json"
+      },
+      "model": "cars/r26/r26.glb",
+      "sound": {
+        "car": "lc26"
+      }
+    },
+    {
+      "id": "mac26",
+      "title": "Cadillac MAC-26",
+      "sub": "2026 · F1 · active aero",
+      "badge": "CAD 26",
+      "classId": "f1",
+      "year": 2026,
+      "physics": {
+        "base": "lc26",
+        "file": "cars/mac26/physics.json"
+      },
+      "model": "cars/mac26/mac26.glb",
+      "sound": {
+        "car": "lc26"
+      }
+    },
+    {
+      "id": "mp425",
+      "title": "McLaren MP4-25",
+      "sub": "2010 · 2.4 L V8 · F1",
+      "badge": "MCL 10",
+      "classId": "f1",
+      "year": 2010,
+      "physics": {
+        "base": "f1-2007",
+        "file": "cars/mp425/physics.json"
+      },
+      "model": "cars/mp425/mp425.glb",
+      "sound": {
+        "car": "f1-2007"
+      }
+    },
+    {
+      "id": "e20",
+      "title": "Lotus E20",
+      "sub": "2012 · 2.4 L V8 · F1",
+      "badge": "LOT 12",
+      "classId": "f1",
+      "year": 2012,
+      "physics": {
+        "base": "f1-2007",
+        "file": "cars/e20/physics.json"
+      },
+      "model": "cars/e20/e20.glb",
+      "sound": {
+        "car": "f1-2007"
+      }
+    },
+    {
+      "id": "vjm05",
+      "title": "Force India VJM05",
+      "sub": "2012 · 2.4 L V8 · F1",
+      "badge": "FIN 12",
+      "classId": "f1",
+      "year": 2012,
+      "physics": {
+        "base": "f1-2007",
+        "file": "cars/vjm05/physics.json"
+      },
+      "model": "cars/vjm05/vjm05.glb",
+      "sound": {
+        "car": "f1-2007"
+      }
+    },
+    {
+      "id": "f112",
+      "title": "HRT F112",
+      "sub": "2012 · 2.4 L V8 · F1",
+      "badge": "HRT 12",
+      "classId": "f1",
+      "year": 2012,
+      "physics": {
+        "base": "f1-2007",
+        "file": "cars/f112/physics.json"
+      },
+      "model": "cars/f112/f112.glb",
+      "sound": {
+        "car": "f1-2007"
+      }
+    },
+    {
+      "id": "apex",
+      "title": "RFR Apex",
+      "sub": "Concept · hybrid · 8-speed",
+      "badge": "APEX",
+      "classId": "f1",
+      "year": 2026,
+      "credit": {
+        "author": "Race For Real",
+        "license": "Original model"
+      },
+      "model": "cars/apex/apex.glb",
+      "sound": {
+        "car": "lc26"
+      },
+      "physics": {
+        "base": "lc26",
+        "file": "cars/apex/physics.json"
+      }
+    }
+  ]
+}

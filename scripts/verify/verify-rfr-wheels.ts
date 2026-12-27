@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 async function run() {
   const dir = "public/mods/rfr.f1-grid";
   const cars = JSON.parse(readFileSync(dir + "/mod.json", "utf8")).cars;
-  assert.equal(cars.length, 9);
+  assert.equal(cars.length, 10);
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
   for (const { model, id } of cars) {
     const doc = await io.read(dir + "/" + model);

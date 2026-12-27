@@ -87,6 +87,8 @@ export interface ContentBrowserProps<T> {
   searchText: (item: T) => string;
   searchPlaceholder: string;
   filterGroups: BrowserFilterGroup<T>[];
+  /** Optional shortcut to a featured category, visible even when filters collapse. */
+  featuredFilter?: { group: string; id: string; label: string; resetLabel: string };
   sorts: BrowserSort<T>[];
   /** Shown in the detail pane at first (the current car, the loaded circuit) */
   initialSelectedId?: string;
@@ -218,7 +220,11 @@ export function ContentBrowser<T>(props: ContentBrowserProps<T>) {
   });
   const [query, setQuery] = useState(view?.query ?? "");
   /** The picked category of each group, by the group's id */
-  const [picks, setPicks] = useState<Record<string, string>>(view?.picks ?? {});
+  const featured = props.featuredFilter;
+  const [picks, setPicks] = useState<Record<string, string>>(
+    view?.picks ?? (featured && !left ? { [featured.group]: featured.id } : {}),
+  );
+  const featuredOnly = featured && picks[featured.group] === featured.id && !query && Object.keys(picks).length === 1;
   const [sortId, setSortId] = useState(left && sorts.some((s) => s.id === left.sortId) ? left.sortId : (sorts[0]?.id ?? ""));
   const [selectedId, setSelectedId] = useState<string | undefined>(
     left && left.from === props.initialSelectedId ? left.selectedId : props.initialSelectedId,
@@ -597,6 +603,19 @@ export function ContentBrowser<T>(props: ContentBrowserProps<T>) {
     <div ref={rootRef} className="flex min-w-0 flex-col gap-4" role="region" aria-label={props.label}>
       {/* Search, filters and sort (on phones and short screens the filters and sort fold behind one button) */}
       <div ref={filterBarRef} className="flex flex-wrap items-end gap-x-3 gap-y-2.5" data-nav-zone="browser-filters">
+        {featured && (
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => {
+              setQuery("");
+              setPicks(featuredOnly ? {} : { [featured.group]: featured.id });
+              if (gridRef.current) gridRef.current.scrollTop = 0;
+            }}
+          >
+            {featuredOnly ? featured.resetLabel : featured.label}
+          </Button>
+        )}
         {props.toolbar ? <div className="flex items-end self-stretch">{props.toolbar}</div> : null}
         <div className="min-w-[min(100%,220px)] flex-1">
         <TextField

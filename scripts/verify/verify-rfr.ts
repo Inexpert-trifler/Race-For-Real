@@ -11,6 +11,16 @@ for (const id of readdirSync("public/tracks")) {
   const dir = "public/tracks/" + id;
   if (!existsSync(dir + "/track_data.json")) continue;
   const raw = JSON.parse(readFileSync(dir + "/track_data.json", "utf8"));
+  const gates = new Set<number>(raw.checkpoints.map((gate: { s: number }) => gate.s));
+  assert(gates.has(0), id + " missing start gate");
+  for (const turn of raw.turns)
+    assert(gates.has(turn.sApprox), id + " missing turn checkpoint at " + turn.sApprox);
+  for (const sample of raw.samples) {
+    assert(sample.w / 2 <= Math.min(sample.wL, sample.wR) + 0.001, id + " edge through barrier at " + sample.s);
+    for (const line of [sample.ro, sample.roGt3])
+      assert(Math.abs(line ?? 0) <= sample.w / 2 - 1, id + " racing line outside at " + sample.s);
+    assert(sample.yProf?.length === 9 && sample.yProf.every(Number.isFinite), id + " invalid road profile");
+  }
   setActiveTrack(id, raw);
   const { samples } = getActiveTrackData();
   let grade = 0,

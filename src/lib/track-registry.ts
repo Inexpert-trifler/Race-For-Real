@@ -222,6 +222,26 @@ export interface CircuitVenue {
  */
 const DEV_TRACKS: readonly TrackInfo[] = [
   {
+    id: "melbourne_rr3",
+    name: "Albert Park Circuit",
+    layout: "City loop · local preview",
+    country: "Australia",
+    city: "Melbourne",
+    lengthM: 2671,
+    turns: 24,
+    direction: "clockwise",
+    type: "street",
+    dataUrl: "/tracks/melbourne_rr3/track_data.json",
+    credit: {
+      title: "Melbourne Circuit",
+      author: "amogusstrikesback2",
+      url: "https://sketchfab.com/3d-models/melbourne-circuit-747e7406b356449a83bbeb612264f4da",
+      license: "CC BY",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    quality: "sim",
+  },
+  {
     id: "monaco_rr3",
     name: "Circuit de Monaco",
     layout: "Grand Prix layout",
@@ -327,9 +347,14 @@ const DEV_TRACKS: readonly TrackInfo[] = [
  * On librecorsa.org every circuit; in a clone of the repository only the ones it carries (`hosted-content.ts`).
  * Unlisted ones included: an id resolves wherever it comes from, and only the lists leave them out (`LISTED_TRACKS`).
  */
+const previewIds = new Set(
+  typeof document !== "undefined" && ["localhost","127.0.0.1"].includes(location.hostname)
+    ? document.querySelector<HTMLMetaElement>('meta[name="rfr-local-tracks"]')?.content.split(",")
+    : []
+);
 export const TRACKS: TrackInfo[] = [
   ...(trackIndex as TrackInfo[]).filter((t) => trackListed(t.id)),
-  ...DEV_TRACKS,
+  ...DEV_TRACKS.filter(t => process.env.NODE_ENV === "development" || previewIds.has(t.id)),
 ];
 
 /** `?track=<id>`: the circuit a link opens. Read in the browser only, so the static pages (home) list without it */

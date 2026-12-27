@@ -22,6 +22,7 @@ import { attachSceneryInstances, loadSceneryInstances, resetSceneryInstances } f
 import { SPARSE_CUTOUT, cleanScanMaterial, importedCircuitMaterials } from "@/lib/render/scan-materials";
 import { applyWireAa } from "@/lib/render/wire-aa";
 import { applyTracksideWetness } from "@/lib/render/trackside-wet";
+import { landscape } from "./render/rfr-landscape";
 import { isCircuitWater, registerCircuitWater, resetCircuitWater } from "@/lib/render/circuit-water";
 import { trackColliders } from "@/lib/sim/track-colliders";
 import { fitVisualRoad, inheritedTag } from "@/lib/render/fit-visual-road";
@@ -48,7 +49,7 @@ export interface BuiltCircuitScene {
   sceneGroup: THREE.Group;
   racingLineMesh: THREE.Mesh;
   startLightMeshes: THREE.Mesh[];
-  updateEnvironment: (elapsedSeconds: number) => void;
+  updateEnvironment: (elapsedSeconds: number, waves?: boolean) => void;
   /** Darkens a converted circuit's tyre grooves (AC `groove.ini`) with the racing line's rubber (0..1) */
   setGrooveRubber: (rubber: number) => void;
   /** The racing line (racing-line-visual.ts): its style is set on it */
@@ -1287,6 +1288,7 @@ export function buildCircuitScene(
   applyTracksideWetness(kerbMesh.material, false, "paint");
   fallbackGroup.add(kerbMesh);
 
+  let animateOcean: ReturnType<typeof landscape>;
   // For circuits that have no 3D model, build the proving-ground turf and a single merged mesh of baked
   // librecorsa.org perimeter barriers, trackside hoarding boards and overhead gantries.
   if (n > 0) {
@@ -1316,6 +1318,7 @@ export function buildCircuitScene(
     groundMesh.position.set((minX + maxX) * 0.5, minY - 0.14, (minZ + maxZ) * 0.5);
     groundMesh.receiveShadow = true;
     fallbackGroup.add(groundMesh);
+    if (proceduralOnly) animateOcean = landscape(fallbackGroup, track.id ?? "", minX, maxX, minZ, maxZ, minY - 0.14);
     // Connect elevated fallback corners to the field below the apron.
     const banks: number[] = [];
     const indices: number[] = [];
@@ -1679,7 +1682,8 @@ export function buildCircuitScene(
   /** A converted circuit's balloons and blimp (drifting-objects.ts), once the circuit has loaded */
   let drifting: DriftingObjects | null = null;
 
-  const updateEnvironment = (elapsedSeconds: number) => {
+  const updateEnvironment = (elapsedSeconds: number, waves = false) => {
+    if (waves) animateOcean?.(elapsedSeconds);
     setSceneryTime(elapsedSeconds);
     drifting?.update(elapsedSeconds);
   };

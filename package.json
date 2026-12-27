@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "preview:3d": "node scripts/site/preview-3d.mjs",
     "build": "next build",
     "postbuild": "node scripts/site/package-rfr.mjs && node scripts/site/build-offline-manifest.mjs",
     "start": "next start",

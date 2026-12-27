@@ -31,6 +31,7 @@ const move = (p, centre) =>
     new Matrix4().makeTranslation(-centre.x, -centre.y, -centre.z).elements,
   );
 for (const id of readdirSync(dir)) {
+  if (id === "apex") continue; // Generated with its own rig by build-apex.mjs
   const path = `${dir}/${id}/${id}.glb`;
   if (!existsSync(path)) continue;
   const original = `${backup}/${id}.glb`;

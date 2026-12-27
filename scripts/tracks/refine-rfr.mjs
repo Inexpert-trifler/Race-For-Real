@@ -220,6 +220,7 @@ const backup = "artifacts/rfr-originals";
 fs.mkdirSync(backup, { recursive: true });
 for (const [id, [start, dir, ranges]] of Object.entries(routes)) {
   const base = "public/tracks/" + id + "_rr3/";
+  if (!fs.existsSync(base)) continue;
   const file = base + "track_data.json",
     orig = backup + "/" + id + ".json";
   if (!fs.existsSync(orig)) fs.copyFileSync(file, orig);
@@ -322,7 +323,7 @@ for (const [id, [start, dir, ranges]] of Object.entries(routes)) {
   const samples = ps.map((p, i) => {
     const q = sections[i],
       s = round(i * step);
-    const half = clamp(median(i, (a) => (a.right - a.left) / 2) || 6, 3, 9);
+    const asphaltHalf = clamp(median(i, (a) => (a.right - a.left) / 2) || 6, 3, 9);
     const wall = (k) =>
       round(
         Math.max(
@@ -330,6 +331,8 @@ for (const [id, [start, dir, ranges]] of Object.entries(routes)) {
           median(i, (a) => a.walls[k]),
         ),
       );
+    // The simulator uses a symmetric road width. Never extend a legal edge through Armco.
+    const half = Math.min(asphaltHalf, wall(0), wall(1));
     const kerb = (sign) =>
       +q.kerbs.some((a) => Math.abs((a.a + a.b) / 2 - sign * half) < 2);
     // The Dubai banking exceeds a 14% cross slope. Preserve the high side of the bend.

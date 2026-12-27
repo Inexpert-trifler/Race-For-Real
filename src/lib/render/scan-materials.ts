@@ -51,6 +51,36 @@ const alphaKinds = new WeakMap<THREE.Texture, AlphaKind>();
 export function importedCircuitMaterials() {
   const materials = new Map<string, THREE.MeshStandardMaterial>();
   const masks = new Map<string, THREE.Texture>();
+  // Replace the exporter's A/B/C placeholders without changing a shared atlas.
+  function circuitMap(map: THREE.Texture, variant: string) {
+    const canvas = document.createElement("canvas");
+    const image = map.image as HTMLImageElement;
+    const rails = variant === "tram";
+    canvas.width = rails ? image.width : 512;
+    canvas.height = rails ? image.height : 128;
+    const ctx = canvas.getContext("2d")!;
+    if (rails) {
+      ctx.filter = "grayscale(100%)";
+      ctx.drawImage(image, 0, 0);
+    } else {
+      ctx.fillStyle = "#18222d";
+      ctx.fillRect(0, 0, 512, 128);
+      ctx.fillStyle = variant === "b" ? "#23dce4" : variant === "c" ? "#eef2f6" : "#c4ec12";
+      ctx.fillRect(0, 101, 512, 10);
+      ctx.transform(1, 0, -0.35, 1, 0, 0);
+      for (let x = 0; x < 600; x += 128) ctx.fillRect(x, 20, 65, 62);
+    }
+    const result = new THREE.CanvasTexture(canvas);
+    result.colorSpace = THREE.SRGBColorSpace;
+    result.flipY = map.flipY;
+    result.wrapS = map.wrapS;
+    result.wrapT = map.wrapT;
+    result.channel = map.channel;
+    result.offset.copy(map.offset);
+    result.repeat.copy(map.repeat);
+    result.rotation = map.rotation;
+    return result;
+  }
   function mask(map: THREE.Texture, wire: boolean) {
     const key = map.uuid + wire;
     const cached = masks.get(key);
@@ -83,20 +113,37 @@ export function importedCircuitMaterials() {
   }
   return (source: THREE.Material, name: string) => {
     if (!(source instanceof THREE.MeshStandardMaterial)) return source;
-    const kind = /road_common|road_unique/i.test(name) ? "road"
+    const kind = /^gnd.*(road_common|road_unique|road-_)/i.test(name) ? "road"
+      : /^gnd.*(kerb|curb|ripple)/i.test(name) ? "kerb"
+      : /^gnd.*(grass|turf)/i.test(name) ? "grass"
+      : /^gnd.*(gravel|sand)/i.test(name) ? "gravel"
+      : /^gnd.*asphalt/i.test(name) ? "asphalt"
+      : /^overlay.*(grid|line|paint|stripe)/i.test(name) ? "paint"
       : /fencewire|fence-wire|fence_metal_catch|fence-mat_metal_rail|chainlink|chain_link|wiremesh|catchfence|fence_mesh|alpha.*fence|fence.*alpha/i.test(name) ? "wire"
       : !/noalpha|trunk/i.test(name) && /alpha|crowd|treeline|foliage|tree_card|treediff|_tree-|leaves|_mesh_grid/i.test(name) ? "card"
       : /glass-|window_glass/i.test(name) ? "glass" : "solid";
-    const key = source.uuid + kind;
+    const variant = /road_unique-tramtracks/i.test(name) ? "tram"
+      : /branding_(?:concrete|billboard_[abc]|banners(?:_small)?)_base_([abc])_/i.exec(name)?.[1];
+    const key = source.uuid + kind + (variant ?? "");
     const previous = materials.get(key);
     if (previous) return previous;
     const mat = source.clone();
     mat.name = kind + "_" + source.name;
+    if (variant && mat.map?.image) {
+      mat.map = circuitMap(mat.map, variant);
+      if (variant !== "tram") mat.name = "circuit_banner";
+    }
     if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
     for (const tex of [mat.normalMap, mat.roughnessMap, mat.metalnessMap]) {
       if (tex) tex.colorSpace = THREE.NoColorSpace;
     }
     mat.userData.importedRoad = kind === "road";
+    if (kind === "paint") {
+      mat.polygonOffset = true;
+      mat.polygonOffsetFactor = -1;
+      mat.polygonOffsetUnits = -1;
+    }
+    if (kind === "grass") mat.color.multiply(new THREE.Color(0xe4f4d9));
     mat.metalness = kind === "wire" ? 0.35 : 0;
     mat.roughness = kind === "glass" ? 0.25 : kind === "road" ? 0.76 : 0.86;
     if (kind === "solid" && !mat.map) mat.color.multiplyScalar(0.75);

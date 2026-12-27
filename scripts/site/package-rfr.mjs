@@ -20,14 +20,6 @@ const proceduralTracks = [
   "hungaroring_gp",
   "test_pad",
 ];
-const modelTracks = [
-  "monaco_rr3",
-  "suzuka_rr3",
-  "catalunya_rr3",
-  "dubai_rr3",
-  "leipzig_rr3",
-];
-const tracks = [...proceduralTracks, ...modelTracks];
 const packages = ["rfr.f1-grid", "test.pontiac-1958"];
 const keep = (folder, names) => {
   for (const entry of readdirSync(folder)) {
@@ -40,23 +32,17 @@ assert(
   process.env.NEXT_PUBLIC_HOSTED_CONTENT !== "1",
   "Hosted content cannot be used in a standalone build.",
 );
-keep("out/tracks", ["index.json", ...tracks]);
+keep("out/tracks", ["index.json", ...proceduralTracks]);
 keep("out/mods", ["_index.json", ...packages]);
 for (const id of proceduralTracks) {
   const path = "out/tracks/" + id;
   keep(path, ["track_data.json", "LICENSE.md"]);
   assert(existsSync(path + "/track_data.json"), id + " is missing");
 }
-for (const id of modelTracks) {
-  const path = "out/tracks/" + id;
-  keep(path, ["track_data.json", "track.glb", "LICENSE.md"]);
-  assert(existsSync(path + "/track_data.json"), id + " track_data.json is missing");
-  assert(existsSync(path + "/track.glb"), id + " track.glb is missing");
-}
 for (const path of ["cars", "lc26", "gt3", "music", "press"])
   rmSync("out/" + path, { recursive: true, force: true });
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const liveTracks = json("out/tracks/index.json").filter((t) => tracks.includes(t.id));
+const liveTracks = json("out/tracks/index.json").filter((t) => proceduralTracks.includes(t.id));
 assert.deepEqual(new Set(liveTracks.map((t) => t.id)), new Set(proceduralTracks));
 writeFileSync("out/tracks/index.json", JSON.stringify(liveTracks));
 assert.deepEqual(
@@ -65,8 +51,12 @@ assert.deepEqual(
 );
 for (const id of packages) {
   const path = "out/mods/" + id;
-  for (const car of json(path + "/mod.json").cars)
-    assert(existsSync(join(path, car.model)), car.title);
+  for (const car of json(path + "/mod.json").cars) {
+    const model = join(path, car.model);
+    if (typeof car.physics === "object") assert(existsSync(join(path, car.physics.file)), car.title + " missing physics");
+    assert(existsSync(model), car.title);
+    assert(existsSync(join(model, "..", "thumb.webp")), car.title + " thumbnail missing");
+  }
 }
 assert(existsSync("out/mods/rfr.f1-grid/SOURCES.md"));
 
@@ -109,6 +99,11 @@ const files = execFileSync("git", ["ls-files", "-z", "--", ...roots], {
       !/^scripts\/.*\.(jpg|png|glb|zip|webp|mp4|wav)$/i.test(f),
   );
 const additions = [
+  "src/lib/render/rfr-landscape.ts",
+  "scripts/cars/build-apex.mjs",
+  "scripts/cars/tune-grid.ts",
+  "scripts/verify/verify-rfr-grid.ts",
+  "scripts/site/preview-3d.mjs",
   "scripts/site/package-rfr.mjs",
   "public/branding/race-for-real-logo.svg",
   "scripts/cars/build-rfr-wheels.mjs",
@@ -137,7 +132,7 @@ for (const file of readdirSync("out", { recursive: true })) {
 }
 console.log(
   "Packaged",
-  tracks.length,
+  proceduralTracks.length,
   "standalone circuits and",
   source.length,
   "source files.",

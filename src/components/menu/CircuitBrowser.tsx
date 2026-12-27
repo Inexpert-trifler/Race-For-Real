@@ -190,6 +190,7 @@ export const CircuitBrowser: React.FC<{
   /** The graded kinds this copy lists a circuit of, for the Quality filter */
   const qualities = useMemo(() => (["sim", "sketchfab"] as const).filter((q) => venues.some((v) => hasQuality(v, q))), [venues]);
 
+  const count3D = venues.filter(v => v.id.endsWith("_rr3")).length;
   const filterGroups = useMemo<BrowserFilterGroup<CircuitVenue>[]>(() => {
     const countries = [...new Set(venues.map((v) => v.country))].sort((a, b) => a.localeCompare(b));
     const types = CIRCUIT_TYPES.filter((t) => venues.some((v) => typesOf(v).has(t)));
@@ -200,6 +201,7 @@ export const CircuitBrowser: React.FC<{
         label: tx("show"),
         filters: [
           { id: "all", label: tx("showAll"), test: () => true },
+          ...(count3D ? [{ id: "3d", label: "3D Circuits", test: (v: CircuitVenue) => v.id.endsWith("_rr3") }] : []),
           { id: "fav", label: tx("showFavourites"), test: (v) => v.layouts.some((l) => favs.includes(l.id)) },
           { id: "recent", label: tx("showRecent"), test: (v) => v.layouts.some((l) => recent.includes(l.id)) },
           ...(venues.some(isOriginal) ? [{ id: "original", label: CIRCUIT_QUALITY_META.original.filterLabel, test: isOriginal }] : []),
@@ -248,7 +250,7 @@ export const CircuitBrowser: React.FC<{
   }, [venues, favs, recent, qualities, tx]);
 
   const sorts: BrowserSort<CircuitVenue>[] = [
-    { id: "region", label: tx("sortRegion"), groupBy: (v) => circuitRegionLabel(v.region), groupOrder: CIRCUIT_REGIONS.map(circuitRegionLabel), compare: byName },
+    { id: "region", label: tx("sortRegion"), groupBy: (v) => v.id.endsWith("_rr3") ? "3D Circuits" : circuitRegionLabel(v.region), groupOrder: ["3D Circuits", ...CIRCUIT_REGIONS.map(circuitRegionLabel)], compare: byName },
     {
       id: "quality",
       label: tx("sortQuality"),
@@ -288,6 +290,7 @@ export const CircuitBrowser: React.FC<{
           v.city,
           v.country,
           v.region,
+          v.id.endsWith("_rr3") ? "3D Circuits" : "",
           ...v.layouts.flatMap((l) => {
             const q = circuitQualityMeta(l);
             return [l.layout, CIRCUIT_TYPE_LABELS[circuitType(l)], circuitModder(l), q.badge, q.filterLabel];
@@ -295,6 +298,7 @@ export const CircuitBrowser: React.FC<{
         ].join(" ")
       }
       searchPlaceholder={tx("searchPlaceholder")}
+      featuredFilter={count3D ? { group: "show", id: "3d", label: "3D Circuits (" + count3D + ")", resetLabel: tx("showAll") } : undefined}
       filterGroups={filterGroups}
       sorts={sorts}
       initialSelectedId={activeVenue?.id}

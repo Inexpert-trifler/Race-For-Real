@@ -10318,7 +10318,7 @@ export class DriveSession {
           else camera.layers.enable(OVERLAY_LAYER);
         }
 
-        builtCircuit.updateEnvironment(nowMs * 0.001);
+        builtCircuit.updateEnvironment(nowMs * 0.001, settings.graphics.quality === "high" || settings.graphics.quality === "ultra");
         // (a race in the worker lays its rubber there)
         const roadRubber = aiFieldOf(raceNow())?.worker?.rubber ?? getTrackEnv().trackEvolution.meanRacingLineRubber();
         builtCircuit.setGrooveRubber(roadRubber);
