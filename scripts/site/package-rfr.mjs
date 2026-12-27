@@ -11,7 +11,9 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
-const proceduralTracks = [
+const models = new Set(["melbourne_rr3", "monaco_rr3", "suzuka_rr3", "catalunya_rr3", "dubai_rr3", "leipzig_rr3"]);
+const circuits = [
+  ...models,
   "monza_gp",
   "spa_gp",
   "redbull_gp",
@@ -32,18 +34,28 @@ assert(
   process.env.NEXT_PUBLIC_HOSTED_CONTENT !== "1",
   "Hosted content cannot be used in a standalone build.",
 );
-keep("out/tracks", ["index.json", ...proceduralTracks]);
+keep("out/tracks", ["index.json", ...circuits]);
 keep("out/mods", ["_index.json", ...packages]);
-for (const id of proceduralTracks) {
+for (const id of circuits) {
   const path = "out/tracks/" + id;
-  keep(path, ["track_data.json", "LICENSE.md"]);
+  const files = ["track_data.json", "LICENSE.md"];
+  if (models.has(id)) {
+    const data = JSON.parse(readFileSync(join(path, "track_data.json"), "utf8"));
+    assert.equal(data.metadata.mesh.url, "/tracks/" + id + "/track.glb");
+    const model = readFileSync(join(path, "track.glb"));
+    assert.equal(model.toString("ascii", 0, 4), "glTF", id);
+    assert.equal(model.readUInt32LE(8), model.length, id);
+    assert(existsSync(join(path, "LICENSE.md")), id);
+    files.push("track.glb");
+  }
+  keep(path, files);
   assert(existsSync(path + "/track_data.json"), id + " is missing");
 }
 for (const path of ["cars", "lc26", "gt3", "music", "press"])
   rmSync("out/" + path, { recursive: true, force: true });
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const liveTracks = json("out/tracks/index.json").filter((t) => proceduralTracks.includes(t.id));
-assert.deepEqual(new Set(liveTracks.map((t) => t.id)), new Set(proceduralTracks));
+const liveTracks = json("out/tracks/index.json").filter((t) => circuits.includes(t.id));
+assert.deepEqual(new Set(liveTracks.map((t) => t.id)), new Set(circuits));
 writeFileSync("out/tracks/index.json", JSON.stringify(liveTracks));
 assert.deepEqual(
   json("out/mods/_index.json").packages.map((p) => p.id),
@@ -132,7 +144,7 @@ for (const file of readdirSync("out", { recursive: true })) {
 }
 console.log(
   "Packaged",
-  proceduralTracks.length,
+  circuits.length,
   "standalone circuits and",
   source.length,
   "source files.",

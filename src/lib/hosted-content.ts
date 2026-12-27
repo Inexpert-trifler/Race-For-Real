@@ -35,8 +35,9 @@ const hostedListed = (id: string): boolean => HOSTED_LISTED && (HOSTED_ALLOW ===
 /** The cars in the repository: none, every one is hosted */
 export const REPO_CAR_IDS: ReadonlySet<string> = new Set([]);
 
-/** Procedural Trial Tracks shared by the game and the Worker. */
+/** Standalone circuits shared by the game and the Worker. */
 export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([
+  "melbourne_rr3", "monaco_rr3", "suzuka_rr3", "catalunya_rr3", "dubai_rr3", "leipzig_rr3",
   "monza_gp", "spa_gp", "silverstone_gp", "suzuka_gp", "redbull_gp", "hungaroring_gp", "test_pad",
 ]);
 

@@ -77,6 +77,12 @@ UI-RESEARCH-*.md
 !/public/tracks/hungaroring_gp/
 !/public/tracks/suzuka_gp/
 !/public/tracks/test_pad/
+!/public/tracks/melbourne_rr3/
+!/public/tracks/monaco_rr3/
+!/public/tracks/suzuka_rr3/
+!/public/tracks/catalunya_rr3/
+!/public/tracks/dubai_rr3/
+!/public/tracks/leipzig_rr3/
 /public/cars/*
 /public/gt3/
 # The LC26's first engine bank (src/lib/sim/lc26-audio.ts) and its car pictures, hosted with the car

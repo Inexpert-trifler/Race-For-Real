@@ -121,7 +121,10 @@ export function importedCircuitMaterials() {
       : /^overlay.*(grid|line|paint|stripe)/i.test(name) ? "paint"
       : /fencewire|fence-wire|fence_metal_catch|fence-mat_metal_rail|chainlink|chain_link|wiremesh|catchfence|fence_mesh|alpha.*fence|fence.*alpha/i.test(name) ? "wire"
       : !/noalpha|trunk/i.test(name) && /alpha|crowd|treeline|foliage|tree_card|treediff|_tree-|leaves|_mesh_grid/i.test(name) ? "card"
-      : /glass-|window_glass/i.test(name) ? "glass" : "solid";
+      : /glass-|window_glass/i.test(name) ? (/^arc_.*window/i.test(name) ? "glazing" : "glass")
+      : /branding_/i.test(name) ? "sign"
+      : /armco|guardrail|galv_steel|metal_rail/i.test(name) ? "steel"
+      : /concrete|cement|pitwall/i.test(name) ? "concrete" : "solid";
     const variant = /road_unique-tramtracks/i.test(name) ? "tram"
       : /branding_(?:concrete|billboard_[abc]|banners(?:_small)?)_base_([abc])_/i.exec(name)?.[1];
     const key = source.uuid + kind + (variant ?? "");
@@ -146,6 +149,18 @@ export function importedCircuitMaterials() {
     if (kind === "grass") mat.color.multiply(new THREE.Color(0xe4f4d9));
     mat.metalness = kind === "wire" ? 0.35 : 0;
     mat.roughness = kind === "glass" ? 0.25 : kind === "road" ? 0.76 : 0.86;
+    // Opaque building windows reflect the environment without exposing hollow interiors.
+    if (kind === "glazing") {
+      mat.color.multiply(new THREE.Color(mat.map ? 0xc6d8eb : 0x66849b));
+      mat.roughness = 0.23;
+      mat.metalness = 0.24;
+      mat.envMapIntensity = 1.25;
+    }
+    if (kind === "steel") {
+      mat.metalness = 0.55;
+      mat.roughness = 0.46;
+    }
+    if (kind === "concrete") mat.roughness = 0.94;
     if (kind === "solid" && !mat.map) mat.color.multiplyScalar(0.75);
     const cutout = kind === "wire" || kind === "card";
     mat.side = cutout || kind === "glass" ? THREE.DoubleSide : THREE.FrontSide;

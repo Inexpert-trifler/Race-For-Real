@@ -247,7 +247,7 @@ export const CircuitBrowser: React.FC<{
     }
     return groups;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [venues, favs, recent, qualities, tx]);
+  }, [venues, favs, recent, qualities, count3D, tx]);
 
   const sorts: BrowserSort<CircuitVenue>[] = [
     { id: "region", label: tx("sortRegion"), groupBy: (v) => v.id.endsWith("_rr3") ? "3D Circuits" : circuitRegionLabel(v.region), groupOrder: ["3D Circuits", ...CIRCUIT_REGIONS.map(circuitRegionLabel)], compare: byName },

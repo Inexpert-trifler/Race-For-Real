@@ -1063,5 +1063,137 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "quality": "original"
+  },
+  {
+    "id": "melbourne_rr3",
+    "name": "Albert Park Circuit",
+    "layout": "City loop",
+    "country": "Australia",
+    "city": "Melbourne",
+    "lengthM": 2671,
+    "turns": 24,
+    "direction": "clockwise",
+    "type": "street",
+    "dataUrl": "/tracks/melbourne_rr3/track_data.json",
+    "credit": {
+      "title": "Melbourne Circuit",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/melbourne-circuit-747e7406b356449a83bbeb612264f4da",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "monaco_rr3",
+    "name": "Circuit de Monaco",
+    "layout": "Grand Prix layout",
+    "country": "Monaco",
+    "city": "Monte Carlo",
+    "lengthM": 3310,
+    "turns": 23,
+    "direction": "clockwise",
+    "type": "street",
+    "dataUrl": "/tracks/monaco_rr3/track_data.json",
+    "credit": {
+      "title": "real racing 3 monaco",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/real-racing-3-monaco-53cb4b6e735145529677e7ab70ee2714",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "suzuka_rr3",
+    "name": "Suzuka International Circuit",
+    "layout": "Grand Prix layout",
+    "country": "Japan",
+    "city": "Suzuka",
+    "lengthM": 5793,
+    "turns": 25,
+    "direction": "clockwise",
+    "type": "permanent",
+    "dataUrl": "/tracks/suzuka_rr3/track_data.json",
+    "credit": {
+      "title": "Suzuka Circuit",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/suzuka-circuit-1fd9788a3690435dbee84bc0fcbf132f",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "catalunya_rr3",
+    "name": "Circuit de Barcelona-Catalunya",
+    "layout": "Grand Prix layout",
+    "country": "Spain",
+    "city": "Montmelo",
+    "lengthM": 4668,
+    "turns": 24,
+    "direction": "clockwise",
+    "type": "permanent",
+    "dataUrl": "/tracks/catalunya_rr3/track_data.json",
+    "credit": {
+      "title": "Circuit de Catalunya",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/circuit-de-catalunya-3437118430674bee8f22b1416e2a57bf",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "dubai_rr3",
+    "name": "Dubai Autodrome",
+    "layout": "Grand Prix layout",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "lengthM": 5390,
+    "turns": 18,
+    "direction": "clockwise",
+    "type": "permanent",
+    "dataUrl": "/tracks/dubai_rr3/track_data.json",
+    "credit": {
+      "title": "Dubai Autodrome",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/dubai-autodrome-bfe71627ccf24f739369b9faa535abc8",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "leipzig_rr3",
+    "name": "Leipzig Porsche Test Track",
+    "layout": "Full layout",
+    "country": "Germany",
+    "city": "Leipzig",
+    "lengthM": 3790,
+    "turns": 17,
+    "direction": "clockwise",
+    "type": "permanent",
+    "dataUrl": "/tracks/leipzig_rr3/track_data.json",
+    "credit": {
+      "title": "Leipzig Porsche Test Track",
+      "author": "amogusstrikesback2",
+      "url": "https://sketchfab.com/3d-models/leipzig-porsche-test-track-a27e1649b9534a2483a68deee978bca0",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+      "note": "Scaled, aligned and optimised for Race For Real. Driving surface and checkpoints added."
+    },
+    "quality": "sketchfab"
   }
 ]
